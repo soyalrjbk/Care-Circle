@@ -1,0 +1,74 @@
+<%- include('partials/header') -%>
+
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h1 class="mb-5 fs-3">Welcome back, <%= user.name %>
+                    </h1>
+                    <h2 class="mb-0 fs-3">Let's get started . . .</h2>
+                </div>
+                <div class="col-sm-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb float-sm-end">
+                            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Tasks</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <!--end::Row-->
+            <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+    </div>
+    <div class="app-content">
+        <!--begin::Container-->
+        <div class="container-fluid">
+
+            <div class="mt-5">
+                <h2>Create a task</h2>
+                <form action="/tasks/" method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title">
+                        <label for="dueDate" class="form-label mt-3">Due Date</label>
+                        <input type="date" class="form-control" id="dueDate" name="dueDate">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+
+            <ul class="list-group mt-5">
+                <% for(var i=0; i<tasks.length; i++) {%>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <%= tasks[i].title%> (
+                            <%= tasks[i].dueDate.toLocaleDateString("en-US", {timeZone: "UTC" })%> )
+                                <div class="d-flex gap-2 align-items-center">
+                                    <% if(tasks[i].isItCompleted) {%>
+                                        <span class="badge text-bg-success">Done</span>
+                                        <% } else {%>
+                                            <form action="/tasks/complete/<%= tasks[i].id %>?_method=PUT" method="POST">
+                                                <button class="btn btn-primary" type="submit">Complete</button>
+                                            </form>
+                                            <% } %>
+
+                                                <form action="/tasks/delete/<%= tasks[i].id %>?_method=DELETE"
+                                                    method="POST">
+                                                    <button class="btn btn-danger" type="submit">Delete</button>
+                                                </form>
+
+                                                <a href="/tasks/edit/<%= tasks[i].id %>"
+                                                    class="btn btn-outline-warning">Edit</a>
+                                </div>
+
+                    </li>
+                    <% } %>
+            </ul>
+
+        </div>
+
+        <%- include('partials/footer') -%>

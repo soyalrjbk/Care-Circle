@@ -1,0 +1,20 @@
+<%- include('partials/header') -%>
+
+    <div class="app-content">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <div class="mt-5">
+                <h2>Edit a task</h2>
+                <form action="/tasks/edit/<%=task.id%>?_method=PUT" method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="<%=task.title%>">
+                        <label for="dueDate" class="form-label mt-5">Due Date</label>
+                        <input type="date" class="form-control" id="dueDate" value="<%=task.dueDate.toISOString().slice(0, 10)%>" name="dueDate">
+                    </div>
+                    <button type="submit" class="btn btn-warning">Edit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <%- include('partials/footer') -%>

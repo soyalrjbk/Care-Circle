@@ -1,0 +1,54 @@
+<%- include('partials/header') -%>
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+                <div class="col-sm-6">
+                    <h1 class="mb-5 fs-3">Welcome back, <%= user.name %>
+                    </h1>
+                    <h2 class="mb-0 fs-3">Let's get started . . .</h2>
+                </div>
+                <div class="col-sm-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb float-sm-end">
+                            <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Care Team</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <!--end::Row-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::App Content Header-->
+    <div class="app-content">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <div class="mt-5">
+                <h2>Add a member</h2>
+                <form action="/team" method="POST">
+                    <div class="mb-3">
+                        <label for="memberEmail" class="form-label"></label>
+                        <input type="email" class="form-control" id="memberEmail" name="email">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+            </div>
+            <ul class="list-group mt-4">
+                <% for(var i=0; i<circle.circleMembers.length; i++) {%>
+                    <li class="list-group-item d-flex justify-content-between align-items-center mt-5">
+                        <span>
+                            <%= circle.circleMembers[i].name %>
+                        </span>
+                        <span>
+                            <%= circle.circleMembers[i].email %>
+                        </span>
+                    </li>
+                    <% } %>
+            </ul>
+        </div>
+    </div>
+    <%- include('partials/footer') -%>
