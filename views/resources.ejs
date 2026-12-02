@@ -28,10 +28,22 @@
     <div class="app-content">
         <!--begin::Container-->
         <div class="container-fluid">
-            <iframe width="600" height="450" style="border:0" loading="lazy" allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed/v1/place?key=> 
+            <form action="/resources" method="GET" class="mt-4 mb-3">
+                <select name="service">
+                    <option value="therapy center">Therapy Center</option>
+                    <option value="hospice">Hospice</option>
+                    <option value="nursing home">Nursing Home</option>
+                    <option value="support group">Support Group</option>
+                    <option value="adult day care">Adult Day Care</option>
+                </select>
+                <label for="zipcode" class="ms-5">Zip Code:</label>
+                <input type="text" id="zipcode" name="zipcode">
+                <button type="submit" class="ms-5 btn btn-info">Search 🔍</button>
+            </form>
+            <iframe width="1225" height="500" style="border:0" loading="lazy" allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                src="https://www.google.com/maps/embed/v1/search?key=<%= mapKey %>&q=<%= service %>+near+<%= zipcode %>">
             </iframe>
-
         </div>
     </div>
     <%- include('partials/footer') -%>
