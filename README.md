@@ -1,86 +1,91 @@
-# Node Passport Login
+# Care Circle
 
-A simple Node.js authentication starter built with Express, Passport, MongoDB, Mongoose, EJS, and Bootstrap.
+Care Circle helps families coordinate care for a loved one with a serious illness. Everyone in the circle sees the same shared task list, upcoming appointments and recent updates, and can look up hospice and other care services near them.
 
-This project demonstrates:
+**Live demo:** https://mycarecircle.onrender.com
 
-- Local authentication with Passport
-- User registration and login
-- Password hashing with bcryptjs
-- Protected dashboard route
-- Flash messages for validation and auth feedback
-- EJS views with a Bootstrap-powered UI
+<img width="1173" height="710" alt="Screenshot 2026-12-02 at 3 02 06 PM" src="https://github.com/user-attachments/assets/782e5d5c-c638-4ed6-8785-8179c53f0205" />
 
-## Version
+<img width="1316" height="827" alt="Screenshot 2026-12-02 at 3 36 30 PM" src="https://github.com/user-attachments/assets/539fb0dd-0a90-4249-9af9-0d6bf8898cbd" />
 
-2.0.0
+<img width="1502" height="851" alt="Screenshot 2026-12-02 at 3 37 48 PM" src="https://github.com/user-attachments/assets/87cd8d19-a298-40f7-a28e-ac35ff6a1769" />
 
-## Requirements
+<img width="1505" height="848" alt="Screenshot 2026-12-02 at 3 38 14 PM" src="https://github.com/user-attachments/assets/fac112a9-2144-4a75-893e-6820fa77bb70" />
 
-- Node.js 22 or newer recommended
-- npm
-- MongoDB Atlas or a local MongoDB database
+<img width="1503" height="854" alt="Screenshot 2026-12-02 at 3 38 38 PM" src="https://github.com/user-attachments/assets/21901652-fa4c-4ad3-a033-bb0dda2e1c8c" />
 
-## Installation
+<img width="1500" height="851" alt="Screenshot 2026-12-02 at 3 39 09 PM" src="https://github.com/user-attachments/assets/a5c7bd22-7c69-4e76-9ff3-706036af327d" />
 
-```sh
-npm install
-```
+## How It's Made
 
-## MongoDB Setup
+**Tech used:**
 
-Open `config/keys.js` and replace the placeholder MongoDB URI with your own local or Atlas connection string.
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white)
+![Passport](https://img.shields.io/badge/Passport-34E27A?style=for-the-badge&logo=passport&logoColor=white)
+![EJS](https://img.shields.io/badge/EJS-B4CA65?style=for-the-badge&logo=ejs&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![AdminLTE](https://img.shields.io/badge/AdminLTE-3C8DBC?style=for-the-badge&logoColor=white)
+![Google Maps](https://img.shields.io/badge/Google%20Maps%20API-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-Example local URI:
+Care Circle is a server-rendered Node/Express app using EJS views on top of an AdminLTE (Bootstrap) dashboard layout. Authentication is handled with Passport's local strategy, starting from Brad Traversy's node-passport-login boilerplate, and data is stored in MongoDB through Mongoose.
 
-```js
-const dbPassword = 'mongodb://127.0.0.1:27017/node_passport_login';
+The app centers on two data models:
 
-module.exports = {
-  mongoURI: dbPassword
-};
-```
+- **Circle**: the loved one, the care coordinator and the circle members. A Circle is created automatically when a new user registers, and the coordinator can add members to it.
+- **Task**: title, due date, completion status, who completed it and when, and the circle it belongs to. Appointments are simply tasks with a due date.
 
-For MongoDB Atlas, use the connection string from your Atlas dashboard and make sure your database username, password, and network access settings are correct.
+Tasks are filtered by circle rather than by user, so each family only sees its own care plan. The dashboard pulls everything from the Task model: a live count of open tasks, the tasks due today, the next upcoming task, and a "Recent Updates" feed of the five most recently completed tasks. Tasks can be created, edited, marked complete and deleted, using method-override for the PUT and DELETE routes.
 
-> Do not commit real database credentials to GitHub.
+The **Resources** page uses the Google Maps Embed API: pick a service type (hospice, nursing home, therapy center, support group, adult day care), enter a zip code, and the map shows nearby options. The API key is restricted to the app's own domains.
 
-## Running the App
+## Features
 
-```sh
-npm start
-```
+- Sign up / log in with Passport local authentication
+- Automatic care circle creation on registration
+- Add family members and caregivers to a circle
+- Care Team page showing everyone in the circle
+- User profile images and a custom Care Circle logo
+- Shared task list: create, edit, complete and delete tasks
+- Dashboard with open-task count, tasks due today, next upcoming task and recent completions
+- Resources map for finding care services by zip code
 
-For development with automatic restarts:
+## Running Locally
 
-```sh
-npm run dev
-```
+1. Clone the repo and install dependencies:
 
-Then visit:
+   ```bash
+   git clone https://github.com/soyalrjbk/Care-Circle.git
+   cd Care-Circle
+   npm install
+   ```
 
-```text
-http://localhost:5000
-```
+2. Add your environment variables (MongoDB connection string, session secret and Google Maps API key).
+3. Start the server:
 
-## Routes
+   ```bash
+   npm start
+   ```
 
-- `GET /` - welcome page
-- `GET /users/register` - register page
-- `POST /users/register` - create a user
-- `GET /users/login` - login page
-- `POST /users/login` - authenticate a user
-- `GET /dashboard` - protected dashboard
-- `GET /users/logout` - logout
+## Optimizations
 
-## Scripts
+- Filtering tasks by circle instead of by user keeps every family's data separate and makes shared views (dashboard, recent updates) possible with a single query.
+- Treating appointments as tasks with a due date avoided a second model and kept the dashboard, upcoming list and calendar reading from one source.
 
-```sh
-npm start
-npm run dev
-```
+**Planned:**
 
-## Dependencies
+- Assign tasks to specific circle members
+- Full calendar view (FullCalendar)
+- Fully mobile-responsive layout
 
-This project uses current major versions of the main packages, including Express 5, EJS 5, Mongoose 9, Passport 0.7, and Bootstrap 5.
-# Care-Circle
+## Lessons Learned
+
+Building Care Circle taught me how to design data models around how people actually use an app. My first version tied tasks to individual users, but a care plan belongs to the whole family, so I restructured around a shared Circle. I also learned to build one feature at a time, model, then route and controller, then view, which made debugging much easier. Working from a boilerplate showed me how to read and extend someone else's code instead of starting from scratch.
+
+## Credits
+
+- Authentication boilerplate: [Node Passport Login](https://github.com/bradtraversy/node_passport_login) by Brad Traversy
+- Dashboard UI: [AdminLTE](https://adminlte.io) by ColorlibHQ
