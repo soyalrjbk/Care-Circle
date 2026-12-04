@@ -109,7 +109,7 @@ module.exports = {
 
             const tasks = await Task.find({ team: circle.id });
             const openTasks = await Task.find({ team: circle.id, isItCompleted: false }).sort({ dueDate: 1 });
-            const recentTasks = await Task.find({ team: circle.id, isItCompleted: true }).sort({ completedAt: -1 }).limit(5);
+            const recentTasks = await Task.find({ team: circle.id, isItCompleted: true }).sort({ completedAt: -1 }).limit(5).populate("completedBy");
             const upcomingTasks = await Task.find({ team: circle.id, isItCompleted: false, dueDate: { $gte: dayStart } }).sort ({ dueDate: 1}).limit(3);
 
             res.render('dashboard', { layout: false, page: "dashboard", user: req.user, tasks, openTasks, recentTasks, upcomingTasks, dueToday })

@@ -46,7 +46,7 @@
         <div class="col-lg-6 mb-3">
           <div class="card h-100">
             <div class="card-header bg-transparent">Upcoming</div>
-            <div class="card-body d-flex justify-content-between">
+            <div class="card-body">
               <% if(upcomingTasks.length) { %>
                 <% for(var i=0; i<upcomingTasks.length; i++) {%>
                   <div class="d-flex justify-content-between">
@@ -71,10 +71,15 @@
           <ul class="list-group">
             <% for(var i=0; i<recentTasks.length; i++) {%>
               <li class="list-group-item d-flex justify-content-between">
-                <%= recentTasks[i].title %>
-                  <small class="text-secondary">
-                    <%= recentTasks[i].completedAt.toLocaleDateString("en-US", {timeZone: "UTC" })%>
-                  </small>
+                <div>
+                  <%= recentTasks[i].title %>
+                    <small class="text-muted d-block">
+                      <%= recentTasks[i].completedBy.name %>
+                    </small>
+                </div>
+                <small class="text-secondary">
+                  <%= recentTasks[i].completedAt.toLocaleDateString("en-US", {timeZone: "UTC" })%>
+                </small>
               </li>
               <% } %>
           </ul>
