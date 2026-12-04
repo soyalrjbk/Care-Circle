@@ -6,7 +6,8 @@
       <!--begin::Row-->
       <div class="row">
         <div class="col-sm-6">
-          <h1 class="mb-5 fs-3">Welcome back, <%= user.name %></h1>
+          <h1 class="mb-5 fs-3">Welcome back, <%= user.name %>
+          </h1>
           <h2 class="mb-2 fs-3">Let's get started . . .</h2>
         </div>
         <div class="col-sm-6">
@@ -33,26 +34,33 @@
           <div class="card h-100">
             <div class="card-header bg-transparent">Tasks</div>
             <div class="card-body mb-5">
-              <p class="card-text"><%= openTasks.length %> Open</p>
-              <p class="card-text"><%= dueToday.length %> Due Today</p>
+              <p class="card-text">
+                <%= openTasks.length %> Open
+              </p>
+              <p class="card-text">
+                <%= dueToday.length %> Due Today
+              </p>
             </div>
           </div>
         </div>
-
         <div class="col-lg-6 mb-3">
           <div class="card h-100">
             <div class="card-header bg-transparent">Upcoming</div>
             <div class="card-body d-flex justify-content-between">
-              <% if(openTasks.length) { %>
-                <p class="card-text">
-                  <%= openTasks[0].title %>
-                </p>
-                <p class="card-text ms-auto">
-                  <%= openTasks[0].dueDate.toLocaleDateString("en-US", {timeZone: "UTC"}) %>
-                </p>
-                <% }else{%>
-                  <p>Nothing Upcoming</p>
+              <% if(upcomingTasks.length) { %>
+                <% for(var i=0; i<upcomingTasks.length; i++) {%>
+                  <div class="d-flex justify-content-between">
+                    <p class="card-text">
+                      <%= upcomingTasks[i].title %>
+                    </p>
+                    <p class="card-text">
+                      <%= upcomingTasks[i].dueDate.toLocaleDateString("en-US", {timeZone: "UTC" })%>
+                    </p>
+                  </div>
                   <% } %>
+                    <% }else{%>
+                      <p>Nothing Upcoming</p>
+                      <% } %>
             </div>
           </div>
         </div>
@@ -64,9 +72,9 @@
             <% for(var i=0; i<recentTasks.length; i++) {%>
               <li class="list-group-item d-flex justify-content-between">
                 <%= recentTasks[i].title %>
-                <small class="text-secondary">
-                <%= recentTasks[i].completedAt.toLocaleDateString("en-US", {timeZone: "UTC"})%>
-                </small>
+                  <small class="text-secondary">
+                    <%= recentTasks[i].completedAt.toLocaleDateString("en-US", {timeZone: "UTC" })%>
+                  </small>
               </li>
               <% } %>
           </ul>

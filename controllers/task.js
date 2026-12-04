@@ -98,7 +98,7 @@ module.exports = {
 
             if (!circle) {
                 console.log("Circle not found!");
-                return res.render('dashboard', { layout: false, page: "dashboard", user: req.user, tasks: [], openTasks: [], recentTasks: [], dueToday: [] })
+                return res.render('dashboard', { layout: false, page: "dashboard", user: req.user, tasks: [], openTasks: [], recentTasks: [], upcomingTasks: [], dueToday: [] })
             }
 
             const dayStart = new Date();
@@ -110,8 +110,9 @@ module.exports = {
             const tasks = await Task.find({ team: circle.id });
             const openTasks = await Task.find({ team: circle.id, isItCompleted: false }).sort({ dueDate: 1 });
             const recentTasks = await Task.find({ team: circle.id, isItCompleted: true }).sort({ completedAt: -1 }).limit(5);
+            const upcomingTasks = await Task.find({ team: circle.id, isItCompleted: false, dueDate: { $gte: dayStart } }).sort ({ dueDate: 1}).limit(3);
 
-            res.render('dashboard', { layout: false, page: "dashboard", user: req.user, tasks, openTasks, recentTasks, dueToday })
+            res.render('dashboard', { layout: false, page: "dashboard", user: req.user, tasks, openTasks, recentTasks, upcomingTasks, dueToday })
 
         }
         catch (err) {
