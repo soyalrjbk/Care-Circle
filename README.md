@@ -4,17 +4,28 @@ Care Circle helps families coordinate care for a loved one with a serious illnes
 
 **Live demo:** https://mycarecircle.onrender.com
 
-<img width="1173" height="710" alt="Screenshot 2026-12-02 at 3 02 06 PM" src="https://github.com/user-attachments/assets/782e5d5c-c638-4ed6-8785-8179c53f0205" />
-
-<img width="1316" height="827" alt="Screenshot 2026-12-02 at 3 36 30 PM" src="https://github.com/user-attachments/assets/539fb0dd-0a90-4249-9af9-0d6bf8898cbd" />
-
-<img width="1502" height="851" alt="Screenshot 2026-12-02 at 3 37 48 PM" src="https://github.com/user-attachments/assets/87cd8d19-a298-40f7-a28e-ac35ff6a1769" />
-
-<img width="1505" height="848" alt="Screenshot 2026-12-02 at 3 38 14 PM" src="https://github.com/user-attachments/assets/fac112a9-2144-4a75-893e-6820fa77bb70" />
-
-<img width="1503" height="854" alt="Screenshot 2026-12-02 at 3 38 38 PM" src="https://github.com/user-attachments/assets/21901652-fa4c-4ad3-a033-bb0dda2e1c8c" />
-
-<img width="1500" height="851" alt="Screenshot 2026-12-02 at 3 39 09 PM" src="https://github.com/user-attachments/assets/a5c7bd22-7c69-4e76-9ff3-706036af327d" />
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/dashboard.png" width="420" alt="Dashboard"><br>
+      <b>Dashboard</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/tasks.png" width="420" alt="Tasks"><br>
+      <b>Tasks</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/care-team.png" width="420" alt="Care Team"><br>
+      <b>Care Team</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/resources.png" width="420" alt="Resources"><br>
+      <b>Resources</b>
+    </td>
+  </tr>
+</table>
 
 ## How It's Made
 
