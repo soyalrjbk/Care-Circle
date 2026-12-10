@@ -6,9 +6,10 @@
             <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
-                    <h1 class="mb-5 fs-3">Welcome back, <%= user.name %>
+                    <h1 class="mb-5 fs-5 text-muted">Welcome back, <%= user.name %>
                     </h1>
-                    <h2 class="mb-0 fs-3">Let's get started . . .</h2>
+                    <h2 class="mb-0 fs-3">Care Team</h2>
+                    <p class="text-muted">Everyone in your care circle</p>
                 </div>
                 <div class="col-sm-6">
                     <nav aria-label="breadcrumb">
@@ -27,8 +28,8 @@
     <div class="app-content">
         <!--begin::Container-->
         <div class="container-fluid">
-            <div class="mt-5">
-                <h2>Add a member</h2>
+            <div class="mt-4">
+                <h4 class="mb-3">Add a member</h4>
                 <form action="/team" method="POST">
                     <div class="mb-3">
                         <label for="memberEmail" class="form-label"></label>
@@ -39,9 +40,10 @@
             </div>
             <ul class="list-group mt-4">
                 <% for(var i=0; i<circle.circleMembers.length; i++) {%>
-                    <li class="list-group-item d-flex justify-content-between align-items-center mt-5">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
                         <span>
                             <%= circle.circleMembers[i].name %>
+                            <span class="badge text-bg-secondary ms-2"><%= circle.circleMembers[i]._id.equals(circle.careCoordinator) ? 'Care Coordinator' : 'Member' %></span>
                         </span>
                         <span>
                             <%= circle.circleMembers[i].email %>

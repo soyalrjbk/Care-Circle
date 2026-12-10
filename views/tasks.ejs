@@ -7,9 +7,10 @@
             <!--begin::Row-->
             <div class="row">
                 <div class="col-sm-6">
-                    <h1 class="mb-5 fs-3">Welcome back, <%= user.name %>
+                    <h1 class="mb-5 fs-5 text-muted">Welcome back, <%= user.name %>
                     </h1>
-                    <h2 class="mb-0 fs-3">Let's get started . . .</h2>
+                    <h2 class="mb-0 fs-3">Tasks</h2>
+                    <p class="text-muted">Plan & track care together</p>
                 </div>
                 <div class="col-sm-6">
                     <nav aria-label="breadcrumb">
@@ -29,8 +30,8 @@
         <!--begin::Container-->
         <div class="container-fluid">
 
-            <div class="mt-5">
-                <h2>Create a task</h2>
+            <div class="mt-4">
+                <h4 class="mb-3">Create a task</h4>
                 <form action="/tasks/" method="POST">
                     <div class="mb-3">
                         <label for="title" class="form-label">Title</label>
@@ -42,33 +43,32 @@
                 </form>
             </div>
 
-            <ul class="list-group mt-5">
+            <ul class="list-group mt-4">
                 <% for(var i=0; i<tasks.length; i++) {%>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <%= tasks[i].title%> (
-                            <%= tasks[i].dueDate.toLocaleDateString("en-US", {timeZone: "UTC" })%> )
-                                <div class="d-flex gap-2 align-items-center">
-                                    <% if(tasks[i].isItCompleted) {%>
-                                        <span class="badge text-bg-success">Done</span>
-                                        <% } else {%>
-                                            <form action="/tasks/complete/<%= tasks[i].id %>?_method=PUT" method="POST">
-                                                <button class="btn btn-primary" type="submit">Complete</button>
-                                            </form>
-                                            <% } %>
+                        <span class="<%= tasks[i].isItCompleted ? 'text-muted text-decoration-line-through' : '' %>">
+                            <%= tasks[i].title%> (<%= tasks[i].dueDate.toLocaleDateString("en-US", {timeZone: "UTC" })%>)
+                        </span>
+                        <div class="d-flex gap-2 align-items-center">
+                            <% if(tasks[i].isItCompleted) {%>
+                                <button class="btn btn-success" disabled>Done</button>
+                                <% } else {%>
+                                    <form action="/tasks/complete/<%= tasks[i].id %>?_method=PUT" method="POST">
+                                        <button class="btn btn-primary" type="submit">Complete</button>
+                                    </form>
+                                    <% } %>
+                                        <a href="/tasks/edit/<%= tasks[i].id %>"
+                                            class="btn btn-outline-secondary">Edit</a>
+                                        <form action="/tasks/delete/<%= tasks[i].id %>?_method=DELETE" method="POST">
+                                            <button class="btn btn-outline-danger" type="submit">Delete</button>
+                                        </form>
 
-                                                <form action="/tasks/delete/<%= tasks[i].id %>?_method=DELETE"
-                                                    method="POST">
-                                                    <button class="btn btn-danger" type="submit">Delete</button>
-                                                </form>
-
-                                                <a href="/tasks/edit/<%= tasks[i].id %>"
-                                                    class="btn btn-outline-warning">Edit</a>
-                                </div>
+                        </div>
 
                     </li>
                     <% } %>
             </ul>
-
         </div>
+    </div>
 
-        <%- include('partials/footer') -%>
+    <%- include('partials/footer') -%>
